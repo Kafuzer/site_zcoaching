@@ -8,8 +8,12 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <!-- Cal.com : prise de rendez-vous -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "bilan", { origin: "https://cal.com" });
+      Cal.ns["bilan"]("ui", { "layout": "month_view", "hideEventTypeDetails": false, "cssVarsPerTheme": { "light": { "cal-brand": "#b3262c" }, "dark": { "cal-brand": "#b3262c" } } });
+    </script>
 
     <style>
         :root {
@@ -492,7 +496,7 @@
                         </ol>
                         <p class="text-xs text-slate-400">Je suis un nombre restreint de clients en 1:1 pour garder un vrai suivi.</p>
                         <div class="max-w-sm mx-auto">
-                            <button type="button" onclick="Calendly.initPopupWidget({url:'https://calendly.com/zcoachingpro/30min?hide_gdpr_banner=1'});return false;" class="cta-primary w-full text-white py-5 rounded-md font-bold uppercase text-[11px] tracking-widest">Choisir un créneau</button>
+                            <button type="button" data-cal-link="zcoaching/bilan-offert" data-cal-namespace="bilan" data-cal-config='{"layout":"month_view"}' class="cta-primary w-full text-white py-5 rounded-md font-bold uppercase text-[11px] tracking-widest">Choisir un créneau</button>
                             <p class="mt-3 text-xs text-slate-400">30 minutes · offert</p>
                         </div>
                     </div>
