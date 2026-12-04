@@ -536,11 +536,11 @@
                         <p class="text-slate-500 font-light text-lg">Laissez vos coordonnées. Je vous recontacte en priorité début janvier pour fixer votre appel découverte de 30 minutes, gratuit et sans engagement.</p>
                         <!-- Cal.com masqué jusqu’en janvier. Pour le remettre : remplacer le formulaire par
                         <button type="button" data-cal-link="zcoaching/bilan-offert" data-cal-namespace="bilan" data-cal-config='{"layout":"month_view"}' class="cta-primary w-full text-white py-5 rounded-md font-bold uppercase text-[11px] tracking-widest">Réserver mon appel de 30 minutes</button> -->
-                        <form id="zc-preinscription" class="max-w-md mx-auto text-left space-y-4" action="https://api.web3forms.com/submit" method="POST">
-                            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
-                            <input type="hidden" name="subject" value="Nouvelle pré-inscription ZCOACHING – janvier 2027">
-                            <input type="hidden" name="from_name" value="Site zcoaching.pro">
-                            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+                        <form id="zc-preinscription" class="max-w-md mx-auto text-left space-y-4" action="https://formsubmit.co/ajax/enzoazoughebi@gmail.com" method="POST">
+                            <input type="hidden" name="_subject" value="Nouvelle pré-inscription ZCOACHING – janvier 2027">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="grid grid-cols-2 gap-4">
                                 <label class="block"><span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">Prénom</span><input name="prenom" required autocomplete="given-name" class="mt-2 w-full rounded-md border border-slate-200 bg-white px-4 py-3 text-slate-900 focus:outline-none focus:border-[#2e5f80]"></label>
                                 <label class="block"><span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">Nom</span><input name="nom" required autocomplete="family-name" class="mt-2 w-full rounded-md border border-slate-200 bg-white px-4 py-3 text-slate-900 focus:outline-none focus:border-[#2e5f80]"></label>
@@ -655,7 +655,7 @@
             var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Envoi…';
             fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
             .then(function(r){return r.json();}).then(function(d){
-                if(d.success){ f.querySelectorAll('label,fieldset,button,.grid').forEach(function(el){el.style.display='none';});
+                if(d.success===true||d.success==='true'){ f.querySelectorAll('label,fieldset,button,.grid').forEach(function(el){el.style.display='none';});
                     msg.textContent='Merci ! C’est noté. Je vous recontacte début janvier.'; msg.className='text-center text-lg text-[#2e5f80] font-serif italic'; }
                 else throw new Error();
             }).catch(function(){ btn.disabled=false; btn.textContent='Me pré-inscrire';
