@@ -656,18 +656,16 @@
         f.addEventListener('submit',function(e){
             e.preventDefault();
             var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Envoi…';
-            // Make (à venir) : coller ici l'URL du webhook Make pour envoyer aussi chaque inscription dans Notion.
+            // Make (Notion + notification) = envoi principal
             var MAKE_WEBHOOK = 'https://hook.eu1.make.com/6ulevd2xnve63tr2nw199kqaqm6cq6a7';
-            if (MAKE_WEBHOOK) {
-                var data = new URLSearchParams(); new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_') data.append(k,v); });
-                data.append('source','Site');
-                fetch(MAKE_WEBHOOK,{method:'POST',mode:'no-cors',body:data}).catch(function(){});
-            }
-            fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-            .then(function(r){return r.json();}).then(function(d){
-                if(d.success===true||d.success==='true'){ f.querySelectorAll('label,fieldset,button,.grid').forEach(function(el){el.style.display='none';});
-                    msg.textContent='Merci ! C’est noté. Je vous recontacte début janvier.'; msg.className='text-center text-lg text-[#2e5f80] font-serif italic'; }
-                else throw new Error();
+            var data = new URLSearchParams(); new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_') data.append(k,v); });
+            data.append('source','Site');
+            // Copie par email (FormSubmit), en arrière-plan : n'affecte pas le message affiché
+            fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).catch(function(){});
+            fetch(MAKE_WEBHOOK,{method:'POST',mode:'no-cors',body:data})
+            .then(function(){
+                f.querySelectorAll('label,fieldset,button,.grid').forEach(function(el){el.style.display='none';});
+                msg.textContent='Merci ! C’est noté. Je vous recontacte début janvier.'; msg.className='text-center text-lg text-[#2e5f80] font-serif italic';
             }).catch(function(){ btn.disabled=false; btn.textContent='Me pré-inscrire';
                 msg.textContent='Oups, l’envoi n’a pas fonctionné. Réessayez dans un instant.'; msg.className='text-center text-sm text-[#b3262c]'; });
         });
