@@ -657,11 +657,11 @@
             e.preventDefault();
             var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Envoi…';
             // Make (à venir) : coller ici l'URL du webhook Make pour envoyer aussi chaque inscription dans Notion.
-            var MAKE_WEBHOOK = '';
+            var MAKE_WEBHOOK = 'https://hook.eu1.make.com/6ulevd2xnve63tr2nw199kqaqm6cq6a7';
             if (MAKE_WEBHOOK) {
-                var data = {}; new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_') data[k]=v; });
-                data.source = 'Site';
-                fetch(MAKE_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).catch(function(){});
+                var data = new URLSearchParams(); new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_') data.append(k,v); });
+                data.append('source','Site');
+                fetch(MAKE_WEBHOOK,{method:'POST',mode:'no-cors',body:data}).catch(function(){});
             }
             fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
             .then(function(r){return r.json();}).then(function(d){
