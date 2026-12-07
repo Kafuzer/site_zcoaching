@@ -632,7 +632,24 @@
         update();
     })();
     </script>
-    <script>
+    
+<div id="zc-merci" class="fixed inset-0 z-[100] hidden items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="zc-merci-titre">
+    <div class="absolute inset-0 bg-[#0f1e2e]/80 backdrop-blur-sm" data-close></div>
+    <div class="relative bg-[#f5f3ef] rounded-md shadow-2xl max-w-md w-full p-8 md:p-10 text-center">
+        <button type="button" data-close class="absolute top-3 right-4 text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Fermer">&times;</button>
+        <div class="mx-auto w-14 h-14 rounded-full bg-[#0f1e2e] flex items-center justify-center mb-6">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5f3ef" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <p class="text-[10px] uppercase tracking-[0.3em] text-[#2e5f80] font-bold mb-3">Pré-inscription confirmée</p>
+        <h3 id="zc-merci-titre" class="text-3xl md:text-4xl font-serif italic text-slate-900 leading-tight">C’est noté<span id="zc-merci-prenom"></span>.</h3>
+        <p class="mt-4 text-slate-600 font-light leading-relaxed">Vous faites partie des premiers sur la liste. Je vous recontacte en priorité début janvier pour fixer votre appel découverte de 30 minutes.</p>
+        <div class="mt-8 space-y-3">
+            <a href="https://www.instagram.com/enzo.zcoaching" target="_blank" rel="noopener" class="cta-primary block w-full text-white py-4 rounded-md font-bold uppercase text-[11px] tracking-widest">En attendant, suivez-moi sur Instagram</a>
+            <button type="button" data-close class="block w-full py-3 text-[11px] uppercase tracking-widest font-bold text-slate-500 hover:text-slate-800">Fermer</button>
+        </div>
+    </div>
+</div>
+<script>
     /* Affiche la page une fois la mise en forme prête (évite le flash sans style) */
     (function () {
         function show() { document.body.classList.add('zc-ready'); }
@@ -666,10 +683,17 @@
             .then(function(){
                 f.querySelectorAll('label,fieldset,button,.grid').forEach(function(el){el.style.display='none';});
                 msg.textContent='Merci ! C’est noté. Je vous recontacte début janvier.'; msg.className='text-center text-lg text-[#2e5f80] font-serif italic';
+                var pr=(f.querySelector('[name=prenom]')||{}).value||''; document.getElementById('zc-merci-prenom').textContent = pr ? ', '+pr.trim() : '';
+                zcOpenMerci();
             }).catch(function(){ btn.disabled=false; btn.textContent='Me pré-inscrire';
                 msg.textContent='Oups, l’envoi n’a pas fonctionné. Réessayez dans un instant.'; msg.className='text-center text-sm text-[#b3262c]'; });
         });
     })();
+
+    function zcOpenMerci(){ var m=document.getElementById('zc-merci'); if(!m) return; m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow='hidden'; var b=m.querySelector('a'); if(b) b.focus(); }
+    function zcCloseMerci(){ var m=document.getElementById('zc-merci'); if(!m) return; m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow=''; }
+    document.querySelectorAll('#zc-merci [data-close]').forEach(function(el){ el.addEventListener('click', zcCloseMerci); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') zcCloseMerci(); });
 </script>
 </body>
 </html>
